@@ -1,0 +1,19 @@
+
+docker compose exec redis redis-cli --scan --pattern 'rate-limit:*'
+docker compose -f /home/akshay/Documents/Setups/1Projects/GenAI/llm-gateway/compose.yaml exec redis redis-cli  --scan --pattern 'rate-limit:*'
+
+docker compose exec redis redis-cli HGETALL 'rate-limit:team:team-a'
+docker compose -f /home/akshay/Documents/Setups/1Projects/GenAI/llm-gateway/compose.yaml exec redis redis-cli HGETALL 'rate-limit:team:team-a'
+(empty array)
+
+
+docker compose exec redis redis-cli TTL 'rate-limit:team:team-a'
+
+docker compose -f /home/akshay/Documents/Setups/1Projects/GenAI/llm-gateway/compose.yaml exec redis redis-cli TTL 'rate-limit:team:team-a'
+(integer) -2
+
+
+RATE_LIMIT_CAPACITY=1 \
+RATE_LIMIT_REFILL_PER_SECOND=0.01 \
+RATE_LIMIT_STATE_TTL_SECONDS=600 \
+uvicorn app.main:app --reload
